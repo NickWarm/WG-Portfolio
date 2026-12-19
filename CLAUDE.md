@@ -8,12 +8,12 @@
 | ---- | ---- |
 | `imgs/` | 文件用圖片（**已版控**，可壓縮覆寫，需要時 `git checkout` 還原） |
 | `portfolio/eagle/`、`portfolio/trading/` | 實戰案例——**展示素材**，多由其他專案搬來，非本 repo 運作的系統 |
-| `workspace/` | 過渡討論、求職準備、**resume（履歷）**、**proposals（概念設計，未驗證）**、**skills（本 repo 自用 skill，見下）**——僅本機，已 `.gitignore` |
+| `workspace/` | 過渡討論、研究筆記、**skills（本 repo 自用 skill，見下）**——僅本機，已 `.gitignore` |
 
 > ⚠️ `portfolio/eagle/`、`portfolio/trading/` 底下的 `*_skill_proposal.md`、design-docs 是**作品集內容**，
 > 用來呈現我駕馭 Claude Code 的思路，**不是**本 repo 安裝啟用的 skill。
 > 本 repo 真正掛載運作的 skill 在 `workspace/skills/`（本機留存、不版控）。
-> proposals 同樣已移到 `workspace/proposals/`（本機留存、不版控）。
+> 求職資料（104 JD 抓取 `fetch-jd`、評分系統、proposals、履歷）已於 2026-12-19 移到私人 repo，不放在本 repo。
 
 ## Skill 配置慣例（重要）
 
@@ -23,7 +23,7 @@
 | Skill | 用途 |
 | ----- | ---- |
 | `compress-img` | 智慧壓縮圖片：PNG→optipng 無損、JPG→djpeg\|cjpeg 有損 q80，預設覆寫原檔 |
-| `fetch-jd` | 抓 104 職缺 JD 寫成 `job_description.md` 到 `workspace/proposals/` 資料夾 |
+| `obs-record` | 用 OBS 錄製桌面 N 秒，輸出 .mov |
 
 **配置原則 —— skill 真檔放在 `workspace/skills/`（本機、不版控），靠 symlink 掛到 `~/.claude`，不把配置寫進 `.claude`：**
 
@@ -34,7 +34,7 @@
 實際現況：
 ```
 ~/.claude/skills/compress-img  ──►  …/skills/compress-img/   (SKILL.md + compress.sh)
-~/.claude/skills/fetch-jd      ──►  …/skills/fetch-jd/       (SKILL.md + format-jd.mjs)
+~/.claude/skills/obs-record    ──►  …/skills/obs-record/     (SKILL.md + record.sh + pick-display.py)
 ```
 
 **為什麼這樣配**：
